@@ -83,7 +83,7 @@ automations, and wiki. The complete Docker-era state remains preserved as backup
 | Item | Value |
 |---|---|
 | Host | `ubuntu-8gb-nbg` (<host-ip>, Hetzner nbg1) |
-| OpenClaw version | 2026.10.8 (`dc2523e`) |
+| OpenClaw version | 2026.12.23 (`f21b3e0`) |
 | Runtime | Native Node.js v24 (system `/usr/bin/node`), **not** Docker |
 | Service user | `shelldon` (uid 1000) — gateway never runs as root |
 | Public URL | `https://<gateway-host>/` |
@@ -162,7 +162,7 @@ catalog, usage limits, and privacy policies:
 - https://opencode.ai/docs/en/go.md
 
 When a local command and a remembered procedure disagree, check the docs for
-OpenClaw `2026.10.8` behavior and verify with `openclaw <command> --help` as the
+OpenClaw `2026.12.23` behavior and verify with `openclaw <command> --help` as the
 installed CLI is authoritative for this host.
 
 ## Layout (all owned by `shelldon`)
@@ -286,6 +286,10 @@ sudo journalctl -u openclaw-gateway.service --follow
 - QMD was the Docker-era memory backend. It was removed from current OpenClaw and
   must not be restored: no `memory.backend: "qmd"` configuration, QMD CLI/indexes,
   GGUF model cache, session exports, or periodic QMD embedding cron were migrated.
+- Dreaming was removed after stable `2026.12.15` and beta `2026.12.18-beta.1`.
+  The 2026.12.23 startup migration removed its config key, managed automation,
+  and machine state. `DREAMS.md` and `memory/dreaming/` reports remain as
+  historical files; do not recreate a Dreaming automation or expect new runs.
 - Native `memory-core` is the supported memory engine. Keep keyword/wiki retrieval
   as the baseline; choose a supported embedding provider separately if semantic
   recall is wanted later. Do not treat the retired QMD configuration as a migration
@@ -562,17 +566,17 @@ timezone use the Gateway host's local timezone, which is Europe/Berlin.
 | `openclaw-backup-offsite-scheduled` | Daily 00:01 Europe/Berlin | — command job | Native OpenClaw offsite archive to `backup/backups/ubuntu-8gb-nbg1-1/`; explicitly verifies the latest native archive after creation; 7 daily / 4 weekly / 12 monthly retention; `TMPDIR=/tmp`, 1,200-second timeout. | Discord `#system-status` — `✅ OpenClaw backup verified` only after both steps succeed |
 | `📧 MailCow Nightly Update` | Daily 02:00 | — command job | Checks MailCow via the native `host-server` SSH alias; applies an available update, then reports container status. The private key is at `~/.ssh/host-server`, outside the workspace and Git. | Discord `#system-status` |
 | `📸 Immich Nightly Update` | Daily 02:30 | — command job | Checks and applies the newest Immich release via `sudo -n /usr/local/bin/immich-update`, after the 02:00 DB backup. | Discord `#system-status` |
-| `🧠 Memory Dreaming Promotion` | Daily 03:00 | `opencode-go/muse-spark-1.3-contributor` (thinking `high`); fallback `opencode-go/muse-spark-1.2-contributor` | Native `memory-core` managed promotion of high-value short-term recalls into `MEMORY.md`. The durable source is `plugins.entries.memory-core.config.dreaming.model`. | None |
 | `🌱 Keimungs-Check (täglich)` | Daily 05:30 | `opencode-go/muse-spark-1.3-contributor` (thinking `low`); fallback `opencode-go/muse-spark-1.2-contributor` | Agent `kalle-kief`: germination status and selection request for the five seeds. | Discord `#grow-log` (`<discord-channel-id>`) |
-| `📺 Markus Lanz Guest Lookup` | Every 30 min, Tue–Thu 11:00–19:30 | `opencode-go/muse-spark-1.3-contributor` (thinking `low`); fallback `opencode-go/muse-spark-1.2-contributor` | Runs `workspace/lanz_cron/lanz-guests.js`; the agent forwards stdout to the owner's Telegram chat. **Re-enabled 2026-10-20** (it had been disabled since 2026-10-09). | Telegram `<telegram-chat-id>` (the agent's own `message` call) |
+| `📺 Markus Lanz Guest Lookup` | Every 30 min, Tue–Thu 11:00–19:30 | `opencode-go/deepseek-v4.1-flash` | Runs `workspace/lanz_cron/lanz-guests.js`; the agent forwards stdout to Discord `#system-status`. **Manually paused 2026-12-28**; last script run exited 0 with no output and the guest DB's latest show is 2026-12-17 (winter break). | Discord `#system-status` (the agent's own `message` call) |
 | `skill-collection-review-shelldon` | Every 7 days | Native managed; agent default and global fallback | Native managed review of the local Skill Workshop collection. | None |
 | `skill-collection-review-kalle-kief` | Every 7 days | as above, agent `kalle-kief` | Native managed review of the kalle-kief Skill Workshop collection. | None |
 
-Still disabled (kept, not deleted): none — every automation is enabled as of
-2026-10-20. `📋 Weekly AI Wiki Curation (Entities & Concepts)` and
-`🧹 Session Cleanup (Trajectory & Orphans)` were re-enabled on 2026-10-20 and
-are already configured for `opencode-go/muse-spark-1.3-contributor` (thinking
-`high` for the wiki curation, `low` for the session cleanup).
+Paused manually (kept, not failure-disabled) as of 2026-12-30:
+`📋 Weekly AI Wiki Curation (Entities & Concepts)` and
+`🧹 Session Cleanup (Trajectory & Orphans)` were paused on 2026-12-17 and use
+`opencode-go/deepseek-v4.1-flash`. `📺 Markus Lanz Guest Lookup` was paused
+on 2026-12-28. A disabled one-off `Fix Greendex issue #506` job from
+2026-12-18 also remains; its last run ended in `error`.
 
 ### OpenCode Go protocol requirement (muse-spark contributor)
 
