@@ -576,6 +576,11 @@ Paused intentionally (not failure-disabled) as of 2026-12-30:
 A disabled one-off `Fix Greendex issue #506` job from 2026-12-18 remains; its
 last run ended in `error`.
 
+One-shot `⏰ Re-enable Markus Lanz` (`fb45078f-4f06-463f-b3e7-10b2d6b19d17`) is
+scheduled for 2027-01-05 08:00 Europe/Berlin. It runs
+`openclaw automations enable 4dbc748a-e3aa-4aa3-9d8f-a7bf039b5cf8` and deletes
+itself after a successful run.
+
 Deleted on 2026-12-30: `🧹 Session Cleanup (Trajectory & Orphans)`; native
 `session.maintenance` (`enforce`, `pruneAfter: 7d`, `maxEntries: 200`) runs
 session-store cleanup automatically instead. `📋 Weekly AI Wiki Curation
