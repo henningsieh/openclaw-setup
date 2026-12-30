@@ -567,25 +567,23 @@ timezone use the Gateway host's local timezone, which is Europe/Berlin.
 | `📧 MailCow Nightly Update` | Daily 02:00 | — command job | Checks MailCow via the native `host-server` SSH alias; applies an available update, then reports container status. The private key is at `~/.ssh/host-server`, outside the workspace and Git. | Discord `#system-status` |
 | `📸 Immich Nightly Update` | Daily 02:30 | — command job | Checks and applies the newest Immich release via `sudo -n /usr/local/bin/immich-update`, after the 02:00 DB backup. | Discord `#system-status` |
 | `🌱 Keimungs-Check (täglich)` | Daily 05:30 | `opencode-go/muse-spark-1.3-contributor` (thinking `low`); fallback `opencode-go/muse-spark-1.2-contributor` | Agent `kalle-kief`: germination status and selection request for the five seeds. | Discord `#grow-log` (`<discord-channel-id>`) |
-| `📺 Markus Lanz Guest Lookup` | Every 30 min, Tue–Thu 11:00–19:30 | `opencode-go/deepseek-v4.1-flash` | Runs `workspace/lanz_cron/lanz-guests.js`; the agent forwards stdout to Discord `#system-status`. **Manually paused 2026-12-28**; last script run exited 0 with no output and the guest DB's latest show is 2026-12-17 (winter break). | Discord `#system-status` (the agent's own `message` call) |
+| `📺 Markus Lanz Guest Lookup` | Every 30 min, Tue–Thu 11:00–19:30 | `opencode-go/deepseek-v4.1-flash` | Runs `workspace/lanz_cron/lanz-guests.js`; the agent forwards stdout to Discord `#system-status`. **Intentionally paused 2026-12-28 for the show's winter break**; last script run exited 0 with no output and the guest DB's latest show is 2026-12-17. Re-enable when episodes resume. | Discord `#system-status` (the agent's own `message` call) |
 | `skill-collection-review-shelldon` | Every 7 days | Native managed; agent default and global fallback | Native managed review of the local Skill Workshop collection. | None |
 | `skill-collection-review-kalle-kief` | Every 7 days | as above, agent `kalle-kief` | Native managed review of the kalle-kief Skill Workshop collection. | None |
 
-Paused manually (kept, not failure-disabled) as of 2026-12-30:
-`📋 Weekly AI Wiki Curation (Entities & Concepts)` was paused on 2026-12-17
-and uses `opencode-go/deepseek-v4.1-flash`. `📺 Markus Lanz Guest Lookup` was
-paused on 2026-12-28. A disabled one-off `Fix Greendex issue #506` job from
-2026-12-18 also remains; its last run ended in `error`.
+Paused intentionally (not failure-disabled) as of 2026-12-30:
+`📺 Markus Lanz Guest Lookup`, paused on 2026-12-28 for the show's winter break.
+A disabled one-off `Fix Greendex issue #506` job from 2026-12-18 remains; its
+last run ended in `error`.
 
-`🧹 Session Cleanup (Trajectory & Orphans)` was deleted on 2026-12-30; native
+Deleted on 2026-12-30: `🧹 Session Cleanup (Trajectory & Orphans)`; native
 `session.maintenance` (`enforce`, `pruneAfter: 7d`, `maxEntries: 200`) runs
-session-store cleanup automatically instead.
-
-`📋 Weekly AI Wiki Curation` is optional: the memory-wiki bridge auto-imports
+session-store cleanup automatically instead. `📋 Weekly AI Wiki Curation
+(Entities & Concepts)` was also deleted; the memory-wiki bridge auto-imports
 memory artifacts and daily notes and auto-compiles them, but there is no
-automatic semantic curation. Its prompt is partly stale (it still lists the
-removed Telegram channel and an old domain list); the wiki tools it names still
-exist, though `ingest.autoCompile: true` makes the manual compile step redundant.
+automatic semantic curation. Its old prompt was partly stale (removed Telegram,
+old domain list) and its manual compile step is redundant with
+`ingest.autoCompile: true`.
 
 ### OpenCode Go protocol requirement (muse-spark contributor)
 
