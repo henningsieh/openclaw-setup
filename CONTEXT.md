@@ -572,11 +572,20 @@ timezone use the Gateway host's local timezone, which is Europe/Berlin.
 | `skill-collection-review-kalle-kief` | Every 7 days | as above, agent `kalle-kief` | Native managed review of the kalle-kief Skill Workshop collection. | None |
 
 Paused manually (kept, not failure-disabled) as of 2026-12-30:
-`📋 Weekly AI Wiki Curation (Entities & Concepts)` and
-`🧹 Session Cleanup (Trajectory & Orphans)` were paused on 2026-12-17 and use
-`opencode-go/deepseek-v4.1-flash`. `📺 Markus Lanz Guest Lookup` was paused
-on 2026-12-28. A disabled one-off `Fix Greendex issue #506` job from
+`📋 Weekly AI Wiki Curation (Entities & Concepts)` was paused on 2026-12-17
+and uses `opencode-go/deepseek-v4.1-flash`. `📺 Markus Lanz Guest Lookup` was
+paused on 2026-12-28. A disabled one-off `Fix Greendex issue #506` job from
 2026-12-18 also remains; its last run ended in `error`.
+
+`🧹 Session Cleanup (Trajectory & Orphans)` was deleted on 2026-12-30; native
+`session.maintenance` (`enforce`, `pruneAfter: 7d`, `maxEntries: 200`) runs
+session-store cleanup automatically instead.
+
+`📋 Weekly AI Wiki Curation` is optional: the memory-wiki bridge auto-imports
+memory artifacts and daily notes and auto-compiles them, but there is no
+automatic semantic curation. Its prompt is partly stale (it still lists the
+removed Telegram channel and an old domain list); the wiki tools it names still
+exist, though `ingest.autoCompile: true` makes the manual compile step redundant.
 
 ### OpenCode Go protocol requirement (muse-spark contributor)
 
